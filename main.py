@@ -17,7 +17,9 @@ LINE = (
 
 
 def main() -> None:
-    assert 1 <= len(LINE) <= 160, len(LINE)
+    # Gate: UTF-8 text of 1 to 160 characters, not only white space.
+    # The trailing newline keeps the file at 158 characters, inside it.
+    assert LINE.strip() and 1 <= len(LINE) <= 160, len(LINE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
